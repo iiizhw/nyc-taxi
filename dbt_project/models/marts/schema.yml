@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: mart_trip_features
+    description: "Tier 2 filtered trip features table for EDA and ETA modeling."
+    columns:
+      - name: pickup_datetime
+        data_tests:
+          - not_null
+      - name: trip_duration_min
+        data_tests:
+          - not_null
+      - name: trip_distance
+        data_tests:
+          - not_null
+      - name: pu_location_id
+        data_tests:
+          - not_null
+      - name: do_location_id
+        data_tests:
+          - not_null
+      - name: pu_borough
+        data_tests:
+          - not_null
+      - name: do_borough
+        data_tests:
+          - not_null

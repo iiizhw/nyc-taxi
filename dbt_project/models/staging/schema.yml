@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_taxi_zones
+    description: "Standardized NYC taxi zone dimension view."
+    columns:
+      - name: location_id
+        description: "Primary key of NYC taxi zone."
+        data_tests: 
+          - unique
+          - not_null
+  
+  - name: stg_yellow_trips
+    description: "Tier 1 cleaned 2024 Q1 yellow taxi trips view."

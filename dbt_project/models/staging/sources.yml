@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw_nyc_taxi
+    tables:
+      - name: yellow_trips
+        config:
+          external_location: "read_parquet('../data/raw/yellow_tripdata_2024-*.parquet')"
+      - name: taxi_zones
+        config: 
+          external_location: "read_csv_auto('../data/raw/taxi_zone_lookup.csv')"

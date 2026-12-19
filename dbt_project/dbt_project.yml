@@ -1,0 +1,14 @@
+name: "nyc_taxi"
+version: "1.0.0"
+profile: "nyc_taxi"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  nyc_taxi:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table    

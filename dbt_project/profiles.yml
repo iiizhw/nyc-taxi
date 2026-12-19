@@ -1,0 +1,7 @@
+nyc_taxi:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse/nyc_taxi.duckdb"
+      threads: 4
