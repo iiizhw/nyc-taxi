@@ -25,3 +25,22 @@ models:
       - name: do_borough
         data_tests:
           - not_null
+  - name: mart_hourly_zone_stats
+    description: "Aggregated hourly trip volume, duration, speed, and credit-card tip rate by pickup borough and weekday/weekend."
+    columns:
+      - name: pu_borough
+        data_tests:
+          - not_null
+      - name: is_weekend
+        data_tests:
+          - not_null
+      - name: pickup_hour
+        data_tests:
+          - not_null
+      - name: trip_count
+        data_tests:
+          - not_null
+      - name: avg_speed_mph
+        data_tests:
+          - not_null
+      
