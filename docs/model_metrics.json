@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-12-21T06:51:50.845735+00:00",
+  "sample_frac": 1.0,
+  "split_counts": {
+    "train": 5716483,
+    "valid": 1662226,
+    "test": 1745497
+  },
+  "selection_metric": "mae",
+  "best_model": "lgbm_raw",
+  "od_global_priors": {
+    "global_mean_min": 15.1675,
+    "global_speed_mph": 12.8968
+  },
+  "models": {
+    "ridge_baseline": {
+      "mae": 4.7742,
+      "rmse": 7.2994,
+      "r2": 0.6686,
+      "train_time_sec": 0.32
+    },
+    "lgbm_raw": {
+      "mae": 2.9798,
+      "rmse": 5.0238,
+      "r2": 0.843,
+      "best_iteration": 1000,
+      "train_time_sec": 47.34
+    },
+    "lgbm_log1p": {
+      "mae": 2.9819,
+      "rmse": 5.1703,
+      "r2": 0.8337,
+      "best_iteration": 1000,
+      "train_time_sec": 56.35
+    }
+  }
+}
