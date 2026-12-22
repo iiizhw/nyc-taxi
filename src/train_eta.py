@@ -279,16 +279,24 @@ def train_lightgbm_model(
         ],
     )
 
-    raw_preds = model.predict(test_df[LGBM_FEATURES])
-    preds = np.expm1(raw_preds) if use_log1p else raw_preds
-    preds = np.clip(preds, 0.0, None)
+    raw_valid_preds = model.predict(valid_df[LGBM_FEATURES])
+    valid_preds = np.expm1(raw_valid_preds) if use_log1p else raw_valid_preds
+    valid_preds = np.clip(valid_preds, 0.0, None)
+    valid_metrics = evaluate_predictions(y_valid, valid_preds)
+
+    raw_test_preds = model.predict(test_df[LGBM_FEATURES])
+    test_preds = np.expm1(raw_test_preds) if use_log1p else raw_test_preds
+    test_preds = np.clip(test_preds, 0.0, None)
     elapsed = time.perf_counter() - t0
 
-    metrics = evaluate_predictions(y_test, preds)
+    metrics = evaluate_predictions(y_test, test_preds)
+    metrics["valid_mae"] = valid_metrics["mae"]
+    metrics["valid_rmse"] = valid_metrics["rmse"]
     metrics["best_iteration"] = int(model.best_iteration_)
     metrics["train_time_sec"] = round(elapsed, 2)
     print(
-        f"[{tag}] Test MAE={metrics['mae']:.4f} | RMSE={metrics['rmse']:.4f} "
+        f"[{tag}] Valid MAE={metrics['valid_mae']:.4f} | "
+        f"Test MAE={metrics['mae']:.4f} | Test RMSE={metrics['rmse']:.4f} "
         f"| R2={metrics['r2']:.4f} | best_iter={metrics['best_iteration']} ({elapsed:.1f}s)"
     )
     return {"model": model, "metrics": metrics}
@@ -346,7 +354,7 @@ def main() -> None:
     }
     print_summary_table(all_metrics)
 
-    if lgbm_log_res["metrics"]["mae"] <= lgbm_raw_res["metrics"]["mae"]:
+    if lgbm_log_res["metrics"]["valid_mae"] <= lgbm_raw_res["metrics"]["valid_mae"]:
         best_name = "lgbm_log1p"
         best_model = lgbm_log_res["model"]
         best_use_log1p = True
@@ -355,7 +363,7 @@ def main() -> None:
         best_model = lgbm_raw_res["model"]
         best_use_log1p = False
 
-    print(f"\n=== Step 4: Saving artifacts (best model by Test MAE: {best_name}) ===")
+    print(f"\n=== Step 4: Saving artifacts (best model by Valid MAE: {best_name}) ===")
     args.model_out.parent.mkdir(parents=True, exist_ok=True)
     artifact = {
         "model_name": best_name,
@@ -377,7 +385,7 @@ def main() -> None:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "sample_frac": args.sample_frac,
         "split_counts": split_counts,
-        "selection_metric": "mae",
+        "selection_metric": "valid_mae",
         "best_model": best_name,
         "od_global_priors": global_priors,
         "models": all_metrics,
