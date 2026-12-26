@@ -191,23 +191,23 @@ if __name__ == "__main__":
     demo_cases = [
         {
             "desc": "JFK (#132) -> Midtown Center (#161), 18.0 mi, Fri 18:00",
-            "params": dict(
-                pu_location_id=132,
-                do_location_id=161,
-                trip_distance=18.0,
-                pickup_hour=18,
-                pickup_dow=5,
-            ),
+            "params": {
+                "pu_location_id": 132,
+                "do_location_id": 161,
+                "trip_distance": 18.0,
+                "pickup_hour": 18,
+                "pickup_dow": 5,
+            },
         },
         {
             "desc": "Upper East Side South (#237) -> North (#236), 1.1 mi, Wed 10:00",
-            "params": dict(
-                pu_location_id=237,
-                do_location_id=236,
-                trip_distance=1.1,
-                pickup_hour=10,
-                pickup_dow=3,
-            ),
+            "params": {
+                "pu_location_id": 237,
+                "do_location_id": 236,
+                "trip_distance": 1.1,
+                "pickup_hour": 10,
+                "pickup_dow": 3,
+            },
         },
     ]
 

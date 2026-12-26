@@ -7,7 +7,7 @@ import gc
 import json
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -327,9 +327,9 @@ def main() -> None:
     gc.collect()
 
     split_counts = {
-        "train": int(len(train_df)),
-        "valid": int(len(valid_df)),
-        "test": int(len(test_df)),
+        "train": len(train_df),
+        "valid": len(valid_df),
+        "test": len(test_df),
     }
     print(
         f"[SPLIT] Train (Jan-Feb): {split_counts['train']:,} | "
@@ -382,7 +382,7 @@ def main() -> None:
 
     args.metrics_out.parent.mkdir(parents=True, exist_ok=True)
     metrics_payload = {
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "generated_at_utc": datetime.now(UTC).isoformat(),
         "sample_frac": args.sample_frac,
         "split_counts": split_counts,
         "selection_metric": "valid_mae",
@@ -396,6 +396,6 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except Exception as exc:
+    except Exception as exc: # noqa: BLE001
         print(f"[ERROR] Training pipeline failed: {exc}", file=sys.stderr)
         sys.exit(1)

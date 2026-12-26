@@ -1,0 +1,9 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+notebooks/
+data/
+dbt_project/target/
+dbt_project/logs/
+docs/images/

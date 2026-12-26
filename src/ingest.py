@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import sys 
+import sys
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -93,6 +93,6 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except Exception as exc:
+    except Exception as exc: # noqa: BLE001
         print(f"[ERROR] Ingestion failed: {exc}", file=sys.stderr)
         sys.exit(1)
